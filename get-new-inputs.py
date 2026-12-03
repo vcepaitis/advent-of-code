@@ -4,10 +4,10 @@ import datetime
 import os
 import requests
 
-year = "2025"
+year = "2026"
 
 current_day = datetime.date.today().day
-days = range(1, current_day+1)
+days = range(1, 13)
 
 base_url = "https://adventofcode.com"
 
@@ -21,9 +21,7 @@ with open("session-cookie") as session_cookie_file:
         remote_path = f"{base_url}/{year}/day/{day}/input"
         local_dir = f"{year}/day{day}"
         local_path = f"{local_dir}/input"
-        if not os.path.exists(local_dir):
-            os.mkdir(local_dir)
-            print(f"Creating new directory {local_dir}")
+        os.makedirs(local_dir, exist_ok=True)
 
         response = requests.get(remote_path, cookies=cookies, stream=True)
         print(response)
